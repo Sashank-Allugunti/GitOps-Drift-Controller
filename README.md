@@ -224,7 +224,7 @@ subjects:
     namespace: drift-system
 ```
 
-The Python client detects in-cluster configuration automatically when `KUBERNETES_SERVICE_HOST` is set. Remove the `--kubeconfig` flag and the code falls through to `load_incluster_config()`.
+The Python client tries the configured kubeconfig first. If kubeconfig loading fails, it falls back to in-cluster ServiceAccount credentials via `load_incluster_config()`.
 
 ## CI pipeline usage
 
